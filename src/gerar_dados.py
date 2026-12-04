@@ -7,7 +7,7 @@ registros = []
 
 for vaca in vacas:
     for ordenha in range(1, 4):          
-        producao = round(random.uniform(14, 19), 1)        
+        producao = round(random.uniform(14, 19), 1)  # Produção aleatória em cada ordenha, entre 14 e 19 litros (didático)      
         registro = {
             "id_vaca": vaca,
             "ordenha": ordenha,
@@ -15,9 +15,13 @@ for vaca in vacas:
         }
         registros.append(registro) 
 
+# Exibir os resultados
 print(f"Quantidade de vacas no rebanho: {len(vacas)}")
 print(f"Total de registros gerados: {len(registros)}")
+
+# Calcular a soma da produção de leite
 soma_producao = sum(registro["producao_l"] for registro in registros)
 
-print(f"Média da produção por vaca: {soma_producao / len(vacas) if vacas else 0:.1f} litros")
-print(f"Soma total da produção de leite: {soma_producao:.1f} litros")
+# Calcular a média da produção por vaca e a quantidade total de leite produzido
+print(f"Média da produção por vaca: {(soma_producao / len(vacas)):.1f} litros")
+print(f"Soma total da produção de leite: {soma_producao:.1f} litros") 
